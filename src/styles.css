@@ -1,0 +1,4 @@
+/* minimal: keep Tailwind via CDN in public/index.html; this file exists so Vite resolves imports */
+@import url('https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css');
+
+/* You can keep additional styles here if needed; existing markup uses Tailwind classes */
