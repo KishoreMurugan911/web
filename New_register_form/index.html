@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application for Free Noon Meals ID</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-amber-50/40 min-h-screen py-6 px-4 md:px-8 font-sans">
+
+    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg border border-amber-200/70 p-6 md:p-8">
+        
+        <div class="text-center border-b border-amber-200 pb-6 mb-6 relative flex flex-col items-center">
+            <img src="logo_img.png" alt="Ramakrishna Mission Logo" class="h-24 w-24 object-contain mb-3 drop-shadow-sm">
+            <h2 class="text-xl md:text-2xl font-bold text-amber-950 tracking-wide uppercase">
+                Ramakrishna Mission Vidyapith
+            </h2>
+            <p class="text-xs md:text-sm text-gray-600 font-medium tracking-wider mt-1">
+                MYLAPORE, CHENNAI - 600 004.
+            </p>
+            <h3 class="text-base md:text-lg font-extrabold text-amber-800 bg-amber-100/60 inline-block px-4 py-1.5 rounded-md mt-4 uppercase tracking-wide border border-amber-200">
+                Application for Free Noon Meals ID
+            </h3>
+        </div>
+
+        <form id="mealForm" action="/api/register" method="POST" enctype="multipart/form-data" class="space-y-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Application Number (If applicable)</label>
+                    <input type="text" id="app_no" name="app_no" placeholder="e.g., RKMV-2026-001" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition-all">
+                </div>
+                <div class="flex flex-col items-center">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2 text-center w-full">Affix Photo *</label>
+                    <div class="w-28 h-36 border-2 border-gray-300 border-dashed rounded bg-gray-50 hover:bg-gray-100 transition-all relative overflow-hidden group">
+                        <label class="flex flex-col items-center justify-center w-full h-full cursor-pointer text-center p-2">
+                            <div id="upload-placeholder" class="flex flex-col items-center justify-center">
+                                <svg class="w-6 h-6 mb-1 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p class="text-[10px] text-gray-400 font-bold uppercase">Passport Size</p>
+                            </div>
+                            <img id="photo-preview" src="#" alt="Preview" class="hidden absolute inset-0 w-full h-full object-cover">
+                            <input type="file" id="student_photo" name="student_photo" accept="image/*" class="hidden" required />
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-gray-200">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Name of the Student *</label>
+                    <input type="text" id="student_name" name="student_name" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Date of Birth & Age *</label>
+                    <input type="text" id="dob_age" name="dob_age" placeholder="DD/MM/YYYY (e.g., 19 Years)" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Course *</label>
+                    <select id="course" name="course" required class="w-full px-4 py-2 border border-gray-300 rounded-md bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                        <option value="">Select Course</option>
+                        <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
+                        <option value="B.Com">B.Com</option>
+                        <option value="B.A.">B.A.</option>
+                        <option value="B.E.">B.E.</option>
+                        <option value="M.Sc.">M.Sc.</option>
+                        <option value="M.Com">M.Com</option>
+                        <option value="M.A.">M.A.</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Department *</label>
+                    <select id="department" name="department" required class="w-full px-4 py-2 border border-gray-300 rounded-md bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                        <option value="">Select Department</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Commerce">Commerce</option>
+                        <option value="English">English</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Year of Degree *</label>
+                    <input type="text" id="degree_year" name="degree_year" placeholder="e.g., 2nd Year" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Department Number *</label>
+                    <input type="text" id="dept_number" name="dept_number" placeholder="Roll No / Reg No" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Permanent Address *</label>
+                    <textarea id="permanent_address" name="permanent_address" rows="3" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none resize-none"></textarea>
+                    <input type="text" id="permanent_pin" name="permanent_pin" maxlength="6" placeholder="PIN Code" required class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none tracking-widest">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Local Address *</label>
+                    <textarea id="local_address" name="local_address" rows="3" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none resize-none"></textarea>
+                    <input type="text" id="local_pin" name="local_pin" maxlength="6" placeholder="PIN Code" required class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none tracking-widest">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Land Line Contact No.</label>
+                    <input type="tel" id="landline" name="landline" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Student's and Parents' Mobile No. *</label>
+                    <input type="tel" id="mobile_no" name="mobile_no" required inputmode="numeric" maxlength="10" placeholder="10 digit mobile" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Name and Occupation of the Parent *</label>
+                    <input type="text" id="parent_details" name="parent_details" placeholder="Father's Name - Occupation" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Is your parent a Govt employee or Private? *</label>
+                    <select id="employment_type" name="employment_type" required class="w-full px-4 py-2 border border-gray-300 rounded-md bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                        <option value="">Select Sector</option>
+                        <option value="Government">Government Employee</option>
+                        <option value="Private">Private Sector</option>
+                        <option value="Not Applicable">Not Applicable / None</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Annual Income *</label>
+                    <input type="number" id="annual_income" name="annual_income" placeholder="Amount in ₹" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Enclose Pay Slip / Income Certificate *</label>
+                    <input type="file" id="income_proof" name="income_proof" accept=".pdf,image/*" required class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 border border-gray-300 rounded-md p-1 bg-white">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Distance between stay and College (in Km) *</label>
+                    <input type="number" step="0.1" id="distance_km" name="distance_km" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Last Year Free Noon Meals ID No. if any</label>
+                    <input type="text" id="last_year_id" name="last_year_id" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-amber-500 outline-none">
+                </div>
+            </div>
+
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="md:col-span-1">
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Student Signature *</label>
+                        <input type="file" id="applicant_signature" name="applicant_signature" accept="image/*" required class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 border border-gray-300 rounded-md p-1 bg-white">
+                    </div>
+                </div>
+
+            <div class="pt-4 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500 font-medium order-2 sm:order-1">* Verify details carefully before previewing.</p>
+                <button type="button" id="reviewBtn" class="w-full sm:w-auto px-8 py-3 bg-amber-700 hover:bg-amber-800 text-white font-bold rounded-lg shadow transition-colors tracking-wide uppercase text-sm order-1 sm:order-2">
+                    Review
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div id="previewModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-amber-200">
+            <div class="bg-amber-800 text-white p-4 font-bold tracking-wide text-center sticky top-0 uppercase text-sm rounded-t-xl">
+                Review Your Registered Information
+            </div>
+            <div class="p-6 space-y-6">
+                <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start border-b border-gray-100 pb-4">
+                    <div class="w-24 h-32 border border-gray-300 bg-gray-50 rounded overflow-hidden flex-shrink-0">
+                        <img id="modal-photo-view" src="#" alt="Student Passport" class="w-full h-full object-cover">
+                    </div>
+                    <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-700">
+                        <p><strong>App No:</strong> <span id="p-app-no"></span></p>
+                        <p><strong>Student Name:</strong> <span id="p-name" class="font-semibold text-amber-900"></span></p>
+                        <p><strong>DOB & Age:</strong> <span id="p-dob"></span></p>
+                        <p><strong>Dept No / Roll:</strong> <span id="p-dept-no"></span></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-700">
+                    <div><p><strong>Course:</strong> <span id="p-course"></span></p></div>
+                    <div><p><strong>Department:</strong> <span id="p-department"></span></p></div>
+                    <div class="sm:col-span-2"><p><strong>Year of Degree:</strong> <span id="p-degree-year"></span></p></div>
+                    <div class="border p-2.5 rounded bg-amber-50/30"><p class="font-semibold text-gray-900 mb-1">Permanent Address</p><span id="p-perm-addr"></span></div>
+                    <div class="border p-2.5 rounded bg-amber-50/30"><p class="font-semibold text-gray-900 mb-1">Local Address</p><span id="p-local-addr"></span></div>
+                    <p><strong>Mobile Number:</strong> <span id="p-mobile"></span></p>
+                    <p><strong>Landline:</strong> <span id="p-land"></span></p>
+                    <p><strong>Parent Details:</strong> <span id="p-parent"></span></p>
+                    <p><strong>Employment Sector:</strong> <span id="p-employ"></span></p>
+                    <p><strong>Annual Income:</strong> ₹<span id="p-income"></span></p>
+                    <p><strong>Distance to College:</strong> <span id="p-dist"></span> Km</p>
+                    <p><strong>Prev Year ID:</strong> <span id="p-prev-id"></span></p>
+                </div>
+                <div class="border p-2.5 rounded bg-amber-50/30 text-center">
+                    <img id="modal-signature-view" src="#" alt="Student Signature" class="w-full h-auto max-h-24 object-contain border border-gray-300 rounded">
+                    <p class="text-sm font-semibold text-gray-900 mt-2">Student Signature</p>
+                </div>
+            </div>
+            <div class="p-4 bg-gray-50 border-t flex flex-col sm:flex-row gap-3 justify-end rounded-b-xl sticky bottom-0">
+                <button type="button" id="closeModalBtn" class="w-full sm:w-auto px-5 py-2.5 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded font-semibold transition-colors text-sm">
+                    Back to Edit
+                </button>
+                <button type="button" id="confirmSubmitBtn" class="w-full sm:w-auto px-6 py-2.5 bg-green-700 hover:bg-green-800 text-white rounded font-bold tracking-wide uppercase text-sm transition-colors">
+                    Confirm & Submit Form
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const photoInput = document.getElementById('student_photo');
+        const photoPreview = document.getElementById('photo-preview');
+        const uploadPlaceholder = document.getElementById('upload-placeholder');
+        
+        const mealForm = document.getElementById('mealForm');
+        const previewModal = document.getElementById('previewModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const confirmSubmitBtn = document.getElementById('confirmSubmitBtn');
+        const incomeProofInput = document.getElementById('income_proof');
+        const applicantSignatureInput = document.getElementById('applicant_signature');
+
+        let photoDataUrl = "";
+        let signatureDataUrl = "";
+        let confirmingFormSubmit = false;
+
+        function saveFormData() {
+            // No persistence needed for refresh behavior.
+        }
+
+        function restoreFormData() {
+            // No restore on page reload.
+        }
+
+        function clearSavedFormData() {
+            // No clear needed because we are not saving draft data.
+        }
+
+        // Live Passport Image Upload Listener
+        photoInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.addEventListener('load', function() {
+                    photoDataUrl = this.result;
+                    photoPreview.setAttribute('src', photoDataUrl);
+                    photoPreview.classList.remove('hidden');
+                    uploadPlaceholder.classList.add('hidden');
+                });
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function validateMealForm() {
+            if (!mealForm.checkValidity()) {
+                mealForm.reportValidity();
+                return false;
+            }
+
+            if (!photoInput.files.length) {
+                alert('Please attach the student passport photo before previewing and submitting.');
+                return false;
+            }
+
+            if (!incomeProofInput.files.length) {
+                alert('Please upload the pay slip / income certificate before previewing and submitting.');
+                return false;
+            }
+
+            if (!applicantSignatureInput.files.length) {
+                alert('Please upload the applicant signature before previewing and submitting.');
+                return false;
+            }
+
+            const mobileValue = document.getElementById('mobile_no').value.trim();
+            if (!/^\d{10}$/.test(mobileValue)) {
+                alert('Please enter a valid 10 digit mobile number.');
+                document.getElementById('mobile_no').focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        // Persist text fields in local storage whenever the user changes them
+        applicantSignatureInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.addEventListener('load', function() {
+                    signatureDataUrl = this.result;
+                    document.getElementById('modal-signature-view').setAttribute('src', signatureDataUrl);
+                });
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Prevent form from submitting via Enter key or accidental submit
+        mealForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+        });
+
+        const reviewBtn = document.getElementById('reviewBtn');
+
+        // Review button opens the preview modal but does NOT submit the form
+        reviewBtn.addEventListener('click', function(e) {
+            if (!validateMealForm()) return;
+
+            // Read applicant signature and then populate modal
+            const signatureFile = applicantSignatureInput.files[0];
+            if (signatureFile) {
+                const signatureReader = new FileReader();
+                signatureReader.addEventListener('load', function() {
+                    document.getElementById('modal-signature-view').setAttribute('src', this.result);
+                    populateAndShowModal();
+                });
+                signatureReader.readAsDataURL(signatureFile);
+            } else {
+                populateAndShowModal();
+            }
+        });
+
+        function populateAndShowModal() {
+            // Map standard field contextual items directly into preview modal markup fields
+            document.getElementById('modal-photo-view').setAttribute('src', photoDataUrl || '#');
+            document.getElementById('p-app-no').innerText = document.getElementById('app_no').value || 'N/A';
+            document.getElementById('p-name').innerText = document.getElementById('student_name').value;
+            document.getElementById('p-dob').innerText = document.getElementById('dob_age').value;
+            document.getElementById('p-course').innerText = document.getElementById('course').value;
+            document.getElementById('p-department').innerText = document.getElementById('department').value;
+            document.getElementById('p-degree-year').innerText = document.getElementById('degree_year').value;
+            document.getElementById('p-dept-no').innerText = document.getElementById('dept_number').value;
+            document.getElementById('p-perm-addr').innerText = document.getElementById('permanent_address').value + " - Pin: " + document.getElementById('permanent_pin').value;
+            document.getElementById('p-local-addr').innerText = document.getElementById('local_address').value + " - Pin: " + document.getElementById('local_pin').value;
+            document.getElementById('p-land').innerText = document.getElementById('landline').value || 'N/A';
+            document.getElementById('p-mobile').innerText = document.getElementById('mobile_no').value;
+            document.getElementById('p-parent').innerText = document.getElementById('parent_details').value;
+            document.getElementById('p-employ').innerText = document.getElementById('employment_type').value;
+            document.getElementById('p-income').innerText = Number(document.getElementById('annual_income').value).toLocaleString('en-IN');
+            document.getElementById('p-dist').innerText = document.getElementById('distance_km').value;
+            document.getElementById('p-prev-id').innerText = document.getElementById('last_year_id').value || 'N/A';
+
+            // Show Confirmation Layout Overlay
+            previewModal.classList.remove('hidden');
+        };
+
+        // Click actions triggers
+        closeModalBtn.addEventListener('click', () => previewModal.classList.add('hidden'));
+
+        // Confirm: submit form to server, download returned PDF
+        confirmSubmitBtn.addEventListener('click', async () => {
+            if (!validateMealForm()) return;
+            confirmSubmitBtn.disabled = true;
+            const originalText = confirmSubmitBtn.innerText;
+            confirmSubmitBtn.innerText = 'Submitting...';
+
+            const formData = new FormData(mealForm);
+            try {
+                const res = await fetch('/api/register', { method: 'POST', body: formData });
+                if (!res.ok) {
+                    let msg = `Server error: ${res.status}`;
+                    try { const j = await res.json(); if (j && j.error) msg = j.error; } catch(e){}
+                    alert(msg);
+                    return;
+                }
+
+                const blob = await res.blob();
+                const disposition = res.headers.get('content-disposition') || '';
+                let filename = 'application.pdf';
+                const m = disposition.match(/filename\*=UTF-8''([^;]+)|filename="?([^";]+)"?/);
+                if (m) filename = decodeURIComponent(m[1] || m[2]);
+
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            } catch (err) {
+                alert('Upload failed: ' + (err.message || err));
+            } finally {
+                confirmSubmitBtn.disabled = false;
+                confirmSubmitBtn.innerText = originalText;
+                previewModal.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
